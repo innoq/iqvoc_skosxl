@@ -288,6 +288,11 @@ class Label::Skosxl::Base < Label::Base
     relations.select{ |rel| rel.class.name == relation_class }
   end
 
+  def build_search_result_rdf(document, result)
+    result.Sdc::link(IqRdf.build_uri(origin))
+    result.Skosxl::literalForm(value, lang: language)
+  end
+
   def build_rdf_subject(&block)
     ns = IqRdf::Namespace.find_namespace_class(self.rdf_namespace.to_sym)
     raise "Namespace '#{rdf_namespace}' is not defined in IqRdf document." unless ns

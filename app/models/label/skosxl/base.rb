@@ -310,12 +310,7 @@ class Label::Skosxl::Base < Label::Base
              .map(&:range)
              .select { |l| l.published? || !only_published }
   end
-
-  def notes_for_class(note_class)
-    note_class = note_class.name if note_class < ApplicationRecord # Use the class name string
-    notes.select{ |note| note.class.name == note_class }
-  end
-
+  
   def from_rdf(str)
     raise 'invalid rdf literal' unless str =~ /^"(.+)"(@(.+))$/
     self.value = $1
